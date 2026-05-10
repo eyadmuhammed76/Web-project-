@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERMART Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Shared: variables, reset, buttons, forms, badges, modals, tables, pagination -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Dashboard-specific: sidebar, topbar, stat cards, charts, etc. -->
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+<!-- ===== LOADING SCREEN ===== -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">CYBERMART</div>
+  <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>
+</div>
+
+<!-- ===== SIDEBAR MOBILE OVERLAY ===== -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+<!-- ===== ADMIN LAYOUT ===== -->
+<div class="admin-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">Admin Panel</div>
+      <div class="sidebar-sub">Enterprise Suite</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">MANAGEMENT</div>
+      <a class="sidebar-link" data-page="dashboard" onclick="adminNavigate('dashboard')">
+        <i class="fas fa-chart-pie sidebar-icon"></i>
+        <span class="sidebar-label">Dashboard</span>
+      </a>
+      <a class="sidebar-link" data-page="orders" onclick="adminNavigate('orders')">
+        <i class="fas fa-bag-shopping sidebar-icon"></i>
+        <span class="sidebar-label">Orders</span>
+      </a>
+      <a class="sidebar-link" data-page="inventory" onclick="adminNavigate('inventory')">
+        <i class="fas fa-boxes-stacked sidebar-icon"></i>
+        <span class="sidebar-label">Inventory</span>
+      </a>
+      <a class="sidebar-link" data-page="customers" onclick="adminNavigate('customers')">
+        <i class="fas fa-users sidebar-icon"></i>
+        <span class="sidebar-label">Customers</span>
+      </a>
+      <a class="sidebar-link" data-page="analytics" onclick="adminNavigate('analytics')">
+        <i class="fas fa-chart-line sidebar-icon"></i>
+        <span class="sidebar-label">Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-new-product">
+        <button class="btn-new-product" onclick="adminNavigate('inventory');setTimeout(openAddProductModal,300)">
+          <i class="fas fa-plus"></i>
+          <span class="sidebar-label">New Product</span>
+        </button>
+      </div>
+      <div class="sidebar-section">SYSTEM CONTROL</div>
+      <a class="sidebar-link" data-page="profile" onclick="adminNavigate('profile')">
+        <i class="fas fa-id-card sidebar-icon"></i>
+        <span class="sidebar-label">My Account</span>
+      </a>
+      <a class="sidebar-link" data-page="settings" onclick="adminNavigate('settings')">
+        <i class="fas fa-gear sidebar-icon"></i>
+        <span class="sidebar-label">Settings</span>
+      </a>
+      <a class="sidebar-link" onclick="logout()">
+        <i class="fas fa-right-from-bracket sidebar-icon"></i>
+        <span class="sidebar-label">Logout</span>
+      </a>
+    </div>
+
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse sidebar">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+  </aside>
+
+  <!-- ===== ADMIN MAIN ===== -->
+  <div class="admin-main">
+
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="admin-hamburger" onclick="toggleMobileSidebar()" title="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <span class="brand-text">CYBERMART</span>
+        <div class="global-search-wrap">
+          <i class="fas fa-magnifying-glass global-search-icon"></i>
+          <input type="text" class="global-search" placeholder="Global Search..." id="globalSearch" oninput="handleGlobalSearch(this.value)" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="toggleTheme()" id="adminThemeBtn" title="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="icon-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+        </button>
+        <button class="icon-btn" onclick="goToStore()" title="Go to Store">
+          <i class="fas fa-store"></i>
+        </button>
+        <div class="admin-user">
+          <div>
+            <div class="admin-username" id="adminUsername">Admin User</div>
+            <div class="admin-role">SUPERUSER</div>
+          </div>
+          <div class="avatar" id="adminAvatar">AU</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="admin-content" id="adminContent">
+      <div style="text-align:center;padding:4rem;color:var(--text3)">
+        <i class="fas fa-spinner fa-spin" style="font-size:2rem"></i>
+      </div>
+    </div>
+
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">
+      <i class="fas fa-xmark"></i>
+    </button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== CONFIRM DIALOG ===== -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-dialog">
+    <div class="confirm-icon"><i class="fas fa-triangle-exclamation"></i></div>
+    <div class="confirm-title" id="confirmTitle">Are you sure?</div>
+    <div class="confirm-msg"   id="confirmMsg"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-danger" id="confirmYes">Confirm Delete</button>
+      <button class="btn btn-ghost"  onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
