@@ -1,152 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBERMART</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Clock</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- ===== LOADING SCREEN ===== -->
-<div class="loading-screen" id="loadingScreen">
-  <div class="loading-logo">CYBERMART</div>
-  <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>
-</div>
-
-<!-- ===== CUSTOMER NAVBAR ===== -->
-<nav class="navbar" id="customerNav">
-  <div class="nav-brand" onclick="navigate('home')">CYBERMART</div>
-  <div class="nav-links">
-    <a class="nav-link" data-route="home"         onclick="navigate('home')">Shop</a>
-    <a class="nav-link" data-route="deals"        onclick="navigate('deals')">Deals</a>
-    <a class="nav-link" data-route="new-arrivals" onclick="navigate('new-arrivals')">New Arrivals</a>
-  </div>
-  <div class="nav-actions">
-    <div class="search-wrap">
-      <span class="search-icon"><i class="fas fa-magnifying-glass"></i></span>
-      <input type="text" id="navSearch" class="nav-search" placeholder="Search tech..." />
+  <div class="card">
+    <div class="label">CURRENT TIME</div>
+    <div class="clock">
+      <span id="hours">00</span>
+      <span class="sep">:</span>
+      <span id="minutes">00</span>
+      <span class="sep">:</span>
+      <span id="seconds">00</span>
+      <span id="ampm">AM</span>
     </div>
-    <button class="icon-btn" onclick="navigate('wishlist')" title="Wishlist">
-      <i class="fas fa-heart"></i>
-      <span class="wishlist-badge" id="wishlistBadge" style="display:none">0</span>
-    </button>
-    <button class="icon-btn" onclick="navigate('cart')" title="Cart">
-      <i class="fas fa-cart-shopping"></i>
-      <span class="cart-badge" id="cartBadge">0</span>
-    </button>
-    <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" id="themeToggleBtn">
-      <i class="fas fa-moon"></i>
-    </button>
-    <button class="icon-btn" id="userBtn" onclick="handleUserBtn()" title="Account">
-      <i class="fas fa-user"></i>
-    </button>
+    <div id="date" class="date"></div>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
-    <i class="fas fa-bars"></i>
-  </button>
-</nav>
 
-<!-- Mobile nav menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a onclick="navigate('home');closeMobileMenu()"><i class="fas fa-house"></i> Home</a>
-  <a onclick="navigate('shop');closeMobileMenu()"><i class="fas fa-store"></i> Shop</a>
-  <a onclick="navigate('deals');closeMobileMenu()"><i class="fas fa-tag"></i> Deals</a>
-  <a onclick="navigate('new-arrivals');closeMobileMenu()"><i class="fas fa-bolt"></i> New Arrivals</a>
-  <a onclick="navigate('wishlist');closeMobileMenu()"><i class="fas fa-heart"></i> Wishlist</a>
-  <a onclick="navigate('cart');closeMobileMenu()"><i class="fas fa-cart-shopping"></i> Cart</a>
-  <a onclick="navigate('about');closeMobileMenu()"><i class="fas fa-circle-info"></i> About</a>
-  <a onclick="navigate('contact');closeMobileMenu()"><i class="fas fa-envelope"></i> Contact</a>
-  <a onclick="navigate('login');closeMobileMenu()"><i class="fas fa-right-to-bracket"></i> Login</a>
-</div>
-
-<!-- ===== MAIN CUSTOMER CONTENT ===== -->
-<main class="main-content" id="mainContent"></main>
-
-<!-- ===== CUSTOMER FOOTER ===== -->
-<footer class="site-footer" id="siteFooter">
-  <div class="footer-inner">
-    <div class="footer-brand-col">
-      <div class="footer-logo">CYBERMART</div>
-      <p class="footer-desc">The future of high-tech shopping. Discover the most advanced selection of electronics, apparel, and jewelry curated for the digital pioneer.</p>
-      <div class="footer-socials">
-        <a class="social-btn" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
-        <a class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
-      </div>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Shop</div>
-      <a onclick="navigate('shop')">All Products</a>
-      <a onclick="navigate('deals')">Deals</a>
-      <a onclick="navigate('new-arrivals')">New Arrivals</a>
-      <a onclick="navigate('shop')">Electronics</a>
-      <a onclick="navigate('shop')">Clothing</a>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Support</div>
-      <a onclick="navigate('about')">About Us</a>
-      <a onclick="navigate('contact')">Contact Us</a>
-      <a onclick="navigate('privacy')">Privacy Policy</a>
-      <a>Terms of Service</a>
-      <a>Help Center</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 CYBERMART. All rights reserved.</span>
-    <span style="display:flex;align-items:center;gap:0.5rem;font-size:1.4rem">
-      <i class="fab fa-cc-visa"></i>
-      <i class="fab fa-cc-mastercard"></i>
-      <i class="fab fa-cc-paypal"></i>
-      <i class="fab fa-cc-stripe"></i>
-    </span>
-  </div>
-</footer>
-
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
-  <i class="fas fa-chevron-up"></i>
-</button>
-
-<!-- ===== TOAST CONTAINER ===== -->
-<div class="toast-container" id="toastContainer"></div>
-
-<!-- ===== GLOBAL MODAL ===== -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
-  <div class="modal" id="modal" role="dialog" aria-modal="true">
-    <button class="modal-close" onclick="closeModal()" aria-label="Close">
-      <i class="fas fa-xmark"></i>
-    </button>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-
-<!-- ===== CONFIRM DIALOG ===== -->
-<div class="confirm-overlay" id="confirmOverlay">
-  <div class="confirm-dialog">
-    <div class="confirm-icon"><i class="fas fa-triangle-exclamation"></i></div>
-    <div class="confirm-title" id="confirmTitle">Are you sure?</div>
-    <div class="confirm-msg" id="confirmMsg"></div>
-    <div class="confirm-actions">
-      <button class="btn btn-danger" id="confirmYes">Confirm</button>
-      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<script src="app.js"></script>
-<script src="products.js"></script>
-<script src="product_show.js"></script>
-<script src="cart.js"></script>
-<script src="orders.js"></script>
-<script src="profile.js"></script>
-<script src="about.js"></script>
-<script src="privacy.js"></script>
-<script src="contact.js"></script>
-<script src="wishlist.js"></script>
+  <script src="clock.js"></script>
 </body>
 </html>
